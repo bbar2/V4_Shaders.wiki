@@ -14,7 +14,7 @@ Although this seemed to work, at run time, I received validation layer errors, s
 - You must use /etc/ld.so.conf.d/*.conf files.  
   Basically create your own *.conf file with the path, then run ldconfig.  
 
-- Here  is what I did: 
+- Here  is what I did:
   -- sudo cd /etc/ld.so.conf.d
   -- sudo vim vulkan_sdk_path.conf  !make up a name that ends in .conf 
 
