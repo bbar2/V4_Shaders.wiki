@@ -15,13 +15,13 @@ Although this seemed to work, at run time, I received validation layer errors, s
   Basically create your own *.conf file with the path, then run ldconfig.  
 
 - Here  is what I did: 
-  sudo cd /etc/ld.so.conf.d
-  sudo vim vulkan_sdk_path.conf  !make up a name that ends in .conf 
+  -- sudo cd /etc/ld.so.conf.d
+  -- sudo vim vulkan_sdk_path.conf  !make up a name that ends in .conf 
 
-  Add the following lines to the vulkan_sdk_path.conf file
-  # BB purpose of this conf file  
-  /home/barry/Vulkan/1.2.131.2/x86_64/lib  
+  -- Add the following lines to the vulkan_sdk_path.conf file
+     --- # BB purpose of this conf file  
+     --- /home/barry/Vulkan/1.2.131.2/x86_64/lib  
 
-  sudo ldconfig 
+  -- sudo ldconfig 
 
 - This eliminated the "cannot load shared object file" error. 
