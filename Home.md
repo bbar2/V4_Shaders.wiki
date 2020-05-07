@@ -1,9 +1,7 @@
 Notes for my Vulkan tutorial project based on the Tutorial by Alexandar Overvoorde.
 
 ### Development Environment
-Linux Ubunto 19.10 eoan
-
-CLion IDE with CMake compile system
+Linux Ubunto 19.10 eoanCLion IDE with CMake compile system
 
 ### LD_LIBRARY_PATH vs .conf file
 The tutorial has mostly worked.  One exception is the tutorial use of LD_LIBRARY_PATH did not work.
