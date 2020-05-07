@@ -1,4 +1,5 @@
 
+[Home](https://github.com/bbar2/V4_Shaders/wiki)
 
 The tutorial has mostly worked. One exception is the tutorial use of LD_LIBRARY_PATH did not work.
 
@@ -24,3 +25,5 @@ Add the following line to the new vulkan_sdk_path.conf file
 sudo ldconfig
 
     This eliminated the "cannot load shared object file" error.
+
+[Home](https://github.com/bbar2/V4_Shaders/wiki)
