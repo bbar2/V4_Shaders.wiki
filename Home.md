@@ -47,6 +47,16 @@ add_custom_command(OUTPUT ${CMAKE_SOURCE_DIR}/shaders/frag.spv
         MAIN_DEPENDENCY ${CMAKE_SOURCE_DIR}/shaders/shader.frag
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/shaders
         COMMENT "Compiling shader.frag to frag.spv")
-
 ```
-
+### Alternate CMake approach
+```sh
+# CMake function for simple compile of shader.xxx to xxx.spv
+# this works well, but:
+# -- doesn't force shader compile when shader.xxx source changes
+# -- compile all shaders every time project rebuilds.
+function(compile_shader SHADER)
+    add_custom_command( TARGET ${VULKAN_PROJECT_NAME} PRE_BUILD
+            COMMAND ${VULKAN_SDK_PATH}/bin/glslc shader.${SHADER} -o ${SHADER}.spv
+            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/shaders
+            COMMENT "Compiling shader.${SHADER} to ${SHADER}.spv")
+endfunction()```
