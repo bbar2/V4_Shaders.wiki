@@ -61,7 +61,7 @@ function(compile_shader SHADER)
             COMMENT "Compiling shader.${SHADER} to ${SHADER}.spv")
 endfunction()
 ```
-Then, after the main target:
+Then, after the add_executable for the main target:
 ```sh
 add_executable(${VULKAN_PROJECT_NAME} main.cpp)
 compile_shader("vert")
