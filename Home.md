@@ -1,7 +1,9 @@
 Notes for my Vulkan tutorial project based on the Tutorial by Alexandar Overvoorde.
 
 ### Development Environment
-Linux Ubunto 19.10 eoan
+Started on Linux Ubunto 19.10 eoan - worked but gave "RADV not compliant" warnings.
+
+Now: Linux Ubunto 20.04 focal - no more RADV warnings
 
 CLion 2020.1 IDE with CMake 3.16.5 build system
 
