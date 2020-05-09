@@ -4,18 +4,29 @@
 ### Getting CMake to compile the shaders
 The tutorial starts with a shell script to convert the shader.xxx files to xxx.spv.  Here is what I ended up doing to CMakelists.txt to get CMake to do it.
 ```sh
+add_executable(${VULKAN_PROJECT_NAME} main.cpp)
+
 # this seems to do it all, but seems overly complex.
+# -- add_custom_command: OUTPUT variety to create xxx.spv file dependent on the shader.xxx files
 # -- add_custom_target: new target dependent on xxx.spv files
 # -- add_dependencies: to associate my_shaders target with main ${VULCAN_PROJECT_NAME} target
-# -- add_custom_command: OUTPUT variety to create xxx.spv file dependent on the shader.xxx files
+function(compile_shader NAME)
+    # create a variable of all compiled shader file names, for add_custom_target
+    set(SPV_FILES ${SPV_FILES} ${CMAKE_SOURCE_DIR}/shaders/${NAME}.spv PARENT_SCOPE)
 
-add_custom_target(my_shaders ALL DEPENDS ${CMAKE_SOURCE_DIR}/shaders/frag.spv)
+    # Build a command to compile each xxx.spv from shader.xxx source
+    add_custom_command(OUTPUT ${CMAKE_SOURCE_DIR}/shaders/${NAME}.spv
+            COMMAND ${VULKAN_SDK_PATH}/bin/glslc shader.${NAME} -o ${NAME}.spv
+            MAIN_DEPENDENCY shaders/shader.${NAME}
+            WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/shaders
+            COMMENT "Compiling shader.${NAME} to ${NAME}.spv")
+endfunction()
+
+# call these before add_custom_target, to build the SPV_FILES variable
+compile_shader(vert)
+compile_shader(frag)
+add_custom_target(my_shaders DEPENDS ${SPV_FILES})
 add_dependencies(${VULKAN_PROJECT_NAME} my_shaders)
-add_custom_command(OUTPUT ${CMAKE_SOURCE_DIR}/shaders/frag.spv
-        COMMAND ${VULKAN_SDK_PATH}/bin/glslc shader.frag -o frag.spv
-        MAIN_DEPENDENCY ${CMAKE_SOURCE_DIR}/shaders/shader.frag
-        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/shaders
-        COMMENT "Compiling shader.frag to frag.spv")
 ```
 ### Alternate CMake approach
 ```sh
