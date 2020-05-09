@@ -1,4 +1,4 @@
-Notes for my Vulkan tutorial project based on the Tutorial by Alexandar Overvoorde.
+Notes for Vulkan tutorial project based on the Tutorial by Alexandar Overvoorde.
 
 ### Development Environment
 Started on Linux Ubunto 19.10 eoan - worked but gave "RADV not compliant" warnings.
